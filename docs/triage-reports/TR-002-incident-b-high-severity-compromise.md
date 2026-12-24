@@ -27,7 +27,7 @@
 |---|---|---|---|
 | [time] | Incident created from R2 | Sentinel | [incident number] |
 | [time] | Enrichment query for [defanged IP] | PB1 (automatic) | [score, country, verdict] |
-| [time] | P1 tag and Teams message | PB4 (automatic) | [success / failure] |
+| [time] | P1 Slack message | PB4 (automatic) | [success / failure] |
 | [time] | NSG block added with TTL [N days] | PB5 (automatic) | [success / failure, rule name] |
 | [time] | Analyst acknowledged the incident | [analyst] | [time to acknowledge] |
 | [time] | Active SSH session ended and decoy account locked via Run Command | PB7 (manual) | [exit status, session no longer present] |
@@ -68,7 +68,7 @@ Keep what the logs show separate from what you conclude. If something could not 
 
 - [ ] Incident page showing alerts, entities and timeline
 - [ ] KQL results for R2 and the auditd commands (redacted)
-- [ ] Teams message as received
+- [ ] Slack message as received
 - [ ] Playbook run history for PB1, PB4, PB5, PB7, PB8, PB9
 - [ ] NSG rule showing the block and its TTL record
 - [ ] Run Command output showing the session ended and the account locked

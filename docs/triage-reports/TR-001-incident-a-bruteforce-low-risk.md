@@ -21,7 +21,7 @@
 
 ## 1. Summary
 
-[Two to four sentences. Example structure: On [date], [host] received [N] failed SSH login attempts from [defanged IP] within 10 minutes against [K] usernames. No login succeeded. Threat-intelligence scoring was [score]. A Teams message with the P3 SLA was sent; the analyst reviewed the incident at [time] and closed the incident as [classification] with no block. Status: closed.]
+[Two to four sentences. Example structure: On [date], [host] received [N] failed SSH login attempts from [defanged IP] within 10 minutes against [K] usernames. No login succeeded. Threat-intelligence scoring was [score]. A Slack message with the P3 SLA link was sent; the analyst reviewed the incident at [time] and closed the incident as [classification] with no block. Status: closed.]
 
 ## 2. Actions Taken
 
@@ -29,7 +29,7 @@
 |---|---|---|---|
 | [time] | R5 fired and incident created | Sentinel | [incident number] |
 | [time] | Enrichment query for [defanged IP] | PB1 (automatic) | [score, country, verdict] |
-| [time] | P3 tag, due time comment, Teams message with P3 SLA | PB3 (automatic) | [success / failure] |
+| [time] | Acknowledge comment, Slack message with P3 SLA link | PB3 (automatic) | [success / failure] |
 | [time] | Daily review of the issue and incident | [analyst] | [result] |
 | [time] | Incident closed as [classification] with reason comment | PB9 (manual) | [success / failure] |
 
@@ -65,5 +65,5 @@ Keep what the logs show separate from what you conclude. If something could not 
 - [ ] R5 incident page showing the alert, entities and timeline
 - [ ] KQL result proving no successful login from the source
 - [ ] Playbook run history for PB1, PB3 and PB9
-- [ ] The Teams message and the incident comments
+- [ ] The Slack message and the incident comments
 - [ ] Activity Log showing no NSG change
