@@ -184,7 +184,11 @@ SOARBlocks_CL
 | Last validated (UTC) | 2026-11-12 |
 | Rules fired | R1 (alert only), R5, R2, R4 |
 | PB5 | Blocked `[ATTACKER_IP]`: NSG rule + `SOARBlocks_CL` Block row + incident comment, TTL 24 h |
-| PB6 | [to verify after the TTL] |
+| PB6 | [to verify after the TTL] Verified on 13 November, see the follow-up below |
 | PB2/PB3/PB4 | Slack alert in `#soc-alerts` (severity, defanged IP, SLA link), acknowledge comment, webhook secured in run history. No incident label (dropped; see README design notes) |
 | PB7 | [to verify: manual Run playbook locks the incident's account on the VM, Run Command output in a comment] |
 | PB10 | Forced a PB1 failure: `#soc-alerts` "⚠️ Playbook run failed" (pb1-enrichment) + PB10 failure comment on the incident |
+
+### Follow-up on 13 November 2026
+
+PB6 logged an `Unblock` at 10:14:02 UTC (21:14:02 AEDT), about 24 hours and 2½ minutes after PB5 logged the `Block` at 10:11:32 UTC on 12 November. The [redacted workbook view](evidence/pb6-soarblocks-block-unblock.png) shows both rows. The entry verifies expiry of the network block only. PB7 is still to verify.
