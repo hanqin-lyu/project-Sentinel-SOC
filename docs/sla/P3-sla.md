@@ -16,7 +16,7 @@ Linked from every P3 Slack message that PB3 posts.
 1. **Acknowledge.** At the daily review, open the incident, assign it to yourself and set it to Active.
 2. **Check for a login.** Confirm there is still no `Accepted` login from the source IP. If there is one, R2 raises a P1 incident; follow that one and link the two.
 3. **Read the evidence.** The PB1 comment (score, country), failed count and usernames tried.
-4. **Close.** Run **PB9 Close incident**, usually as Benign Positive (expected Internet scanning), and note any follow-up (threshold tuning, watchlist entry) in the closing comment.
+4. **Close.** Run **PB9 Close incident** only if the outcome is Benign Positive – Suspicious but Expected. PB9 sets a fixed classification and closing comment. Record any follow-up (threshold tuning or a watchlist entry) separately.
 
 ## If you miss the target
 

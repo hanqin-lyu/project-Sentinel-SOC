@@ -8,7 +8,7 @@
 | Incident | [Sentinel incident number and title] |
 | Scenario | Successful brute force, `wget` download attempt, automatic IP block, analyst-run session termination |
 | Rule | R2 Compromise after brute force |
-| Priority / Severity / Status | P1 / [High] / [Closed or Active] |
+| Priority / Severity / Status | P1 / [High] / [Active, or Closed if a closure was recorded] |
 | Classification | [True Positive – Suspicious Activity] |
 | Detected | [UTC time] · [AEDT time] |
 | Contained | [UTC time] · [AEDT time] |
@@ -32,9 +32,9 @@
 | [time] | Analyst acknowledged the incident | [analyst] | [time to acknowledge] |
 | [time] | Active SSH session ended and decoy account locked via Run Command | PB7 (manual) | [exit status, session no longer present] |
 | [time] | Report draft comment posted | PB8 (manual) | [success / failure] |
-| [time] | Incident closed as [classification] with reason comment | PB9 (manual) | [success / failure] |
+| [time, or not closed] | Record the closure method, classification and reason. For a true positive, use an authorised closure path outside PB9. | [person or playbook that closed it] | [success / failure, or still Active] |
 
-Every row must be traceable to a playbook run ID or an incident comment: [run IDs].
+Keep only the rows for steps that were actually performed. If the incident was not closed, leave its status as Active. Every row must be traceable to a playbook run ID, an incident comment or the incident activity log: [run IDs or log entries].
 
 ## 3. Findings
 
@@ -69,7 +69,8 @@ Keep what the logs show separate from what you conclude. If something could not 
 - [ ] Incident page showing alerts, entities and timeline
 - [ ] KQL results for R2 and the auditd commands (redacted)
 - [ ] Slack message as received
-- [ ] Playbook run history for PB1, PB4, PB5, PB7, PB8, PB9
+- [ ] Run history for each playbook that was actually run (PB1, PB4, PB5, PB7, PB8)
+- [ ] If the incident was closed: a record of the closure method, classification and reason. Attach PB9 run history only if PB9 was run
 - [ ] NSG rule showing the block and its TTL record
 - [ ] Run Command output showing the session ended and the account locked
 - [ ] Incident comments, including the PB8 draft
