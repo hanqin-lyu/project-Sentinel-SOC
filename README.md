@@ -89,8 +89,10 @@ Logic Apps playbooks and automation rules for Microsoft Sentinel, kept as Terraf
 | PB6 | Block expiry | Response | Automatic (schedule) | Every hour, remove blocks past their expiry in `SOARBlocks_CL`, log the unblock and comment on the incident |
 | PB7 | Contain host | Response | Manual | End the attacker's SSH session and lock the account through Run Command |
 | PB8 | Report draft | Response | Manual | Post the incident facts as a comment to start the triage report |
-| PB9 | Close incident | Response | Manual | Set the classification and write the closing reason as a comment |
+| PB9 | Close incident | Response | Manual | Close the incident as Benign Positive – Suspicious but Expected and write the closing reason as a comment |
 | PB10 | Failure handler | Response | Automatic | When any playbook run fails, comment on the incident and send a Slack message |
+
+PB9 closes an incident as Benign Positive – Suspicious but Expected. The classification is fixed in this lab. Any other classification, such as a true positive, needs an authorised closure path outside PB9. None of the ten playbooks covers that path.
 
 ### Response per analytics rule
 
@@ -101,7 +103,8 @@ Logic Apps playbooks and automation rules for Microsoft Sentinel, kept as Terraf
 | Incident created | Automation rule `AR-R2` | PB1 Enrichment, PB5 Block IP, PB4 Notify P1 |
 | Block expiry reached | Schedule, every hour | PB6 Block expiry |
 | Contain | Analyst | PB7 Contain host |
-| Report and close | Analyst | PB8 Report draft, PB9 Close incident |
+| Report | Analyst | PB8 Report draft |
+| Close | Analyst | PB9 Close incident, only if the outcome is Benign Positive – Suspicious but Expected |
 
 #### R4 Sudo probing (P2)
 
@@ -109,14 +112,15 @@ Logic Apps playbooks and automation rules for Microsoft Sentinel, kept as Terraf
 |---|---|---|
 | Incident created | Automation rule `AR-R4` | PB1 Enrichment, PB2 Notify P2 |
 | Contain, only if the user did more than probe | Analyst | PB7 Contain host |
-| Report and close | Analyst | PB8 Report draft, PB9 Close incident |
+| Report | Analyst | PB8 Report draft |
+| Close | Analyst | PB9 Close incident, only if the outcome is Benign Positive – Suspicious but Expected |
 
 #### R5 Sustained brute force (P3)
 
 | Step | Started by | Playbook |
 |---|---|---|
 | Incident created | Automation rule `AR-R5` | PB1 Enrichment, PB3 Notify P3 |
-| Close at the daily review | Analyst | PB9 Close incident |
+| Close at the daily review | Analyst | PB9 Close incident, only if the outcome is Benign Positive – Suspicious but Expected |
 
 #### R1 SSH brute force (P4)
 
